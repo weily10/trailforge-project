@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { UploadEvent } from 'src/app/models/event.model';
 import { FileUpload } from 'primeng/fileupload';
 
 import {
@@ -13,6 +12,8 @@ import {
 import { SharedModule } from 'src/app/shared/components/shared.module';
 import { MessageService } from 'primeng/api';
 import { EventService } from './services/event.service';
+import { eventType } from 'src/app/models/eventType.model';
+import { Router } from '@angular/router';
 
 @Component({
   standalone: true,
@@ -22,13 +23,7 @@ import { EventService } from './services/event.service';
   styleUrls: ['./event.component.css'],
 })
 export class EventComponent {
-  events: Array<{
-    eventTitle: string;
-    attenders: string;
-    date: string;
-    location: string;
-    description: string;
-  }> = [];
+  events: eventType[] = [];
   eventForm: FormGroup;
   imgUrl: string = '';
   visible: boolean = false;
@@ -36,6 +31,7 @@ export class EventComponent {
     private fb: FormBuilder,
     private messageService: MessageService,
     private eventService: EventService,
+    private router: Router,
   ) {
     this.eventForm = this.fb.group({
       fileSource: [null],
@@ -43,7 +39,8 @@ export class EventComponent {
       attenders: ['', Validators.required],
       date: ['', Validators.required],
       location: ['', Validators.required],
-      description: ['', Validators.required],
+      summary: ['', Validators.required],
+      imgUrl: [null],
     });
   }
 
@@ -53,7 +50,27 @@ export class EventComponent {
 
   onSubmit() {
     if (this.eventForm.valid) {
-      this.eventService.saveEvent(this.eventForm.value).subscribe({
+      const formData = new FormData();
+
+      Object.keys(this.eventForm.controls).forEach((key) => {
+        const value = this.eventForm.get(key)?.value;
+        if (value !== null && value !== undefined && key !== 'imgUrl') {
+          // We skip 'imgUrl' here because we handle the file separately below
+          if (key === 'date') {
+            // FIX: Convert Date to ISO string so Spring can parse it
+            formData.append(key, new Date(value).toISOString());
+          } else {
+            formData.append(key, value);
+          }
+        }
+      });
+
+      const file = this.eventForm.get('imgUrl')?.value;
+      if (file) {
+        formData.append('file', file);
+      }
+
+      this.eventService.saveEvent(formData).subscribe({
         next: (res) => {
           this.events.push(res);
           this.messageService.add({
@@ -61,7 +78,9 @@ export class EventComponent {
             summary: 'Success',
             detail: 'Event Created',
           });
+          this.router.navigate(['/']);
           this.eventForm.reset();
+          this.imgUrl = '';
         },
         error(err) {
           console.log(err);
@@ -84,6 +103,14 @@ export class EventComponent {
     });
   }
 
+  onFileSelect(event: any) {
+    if (event.files && event.files.length > 0) {
+      const file = event.files[0];
+      this.eventForm.patchValue({ imgUrl: file });
+      this.eventForm.get('imgUrl')?.updateValueAndValidity();
+    }
+  }
+
   openUploadDialog() {
     this.visible = true;
   }
@@ -102,5 +129,6 @@ export class EventComponent {
 
   removePic() {
     this.imgUrl = '';
+    this.eventForm.patchValue({ imgUrl: null });
   }
 }

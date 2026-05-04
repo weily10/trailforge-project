@@ -5,7 +5,7 @@
 
   <div class="grid">
     <div *ngFor="let item of events; let i = index" class="sm:col-12  md:col-6 "  >
-      <p-card [header]="item.title" >
+      <p-card [header]="item.title??''" >
         <ng-template pTemplate="header">
           <div class="overflow-hidden">
             <div class="bg-cover bg-no-repeat bg-center  border-round h-15rem w-full"

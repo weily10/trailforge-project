@@ -28,7 +28,7 @@
                 <p-dialog header="Choose Image" [(visible)]="visible" [modal]="true" [responsive]="true"
                   [style]="{width: 'width', minWidth: 'minWidth'}">
                   <p-fileUpload #fubal chooseLabel="Choose" chooseIcon="pi pi-upload" name="demo[]"
-                    url="https://www.primefaces.org/cdn/api/upload.php" accept="image/*"
+                    url="https://www.primefaces.org/cdn/api/upload.php" (onSelect)="onFileSelect($event)" accept="image/*"
                     (onUpload)="onUpload($event)" />
 
                   <p-footer>
@@ -67,7 +67,7 @@
       <div class="col-12">
         <div class="flex flex-column gap-2 mb-3">
           <label for="eventTitle">Description</label>
-          <p-editor [style]="{ height: '320px' }"  formControlName="description"/>
+          <p-editor [style]="{ height: '320px' }"  formControlName="summary"/>
 
         </div>
 

@@ -7,6 +7,7 @@ import { MainService } from 'src/app/core/services/main.service';
 import { SharedModule } from '../../../shared/components/shared.module';
 import { Router } from '@angular/router';
 import { EventService } from '../event/services/event.service';
+import { eventType } from 'src/app/models/eventType.model';
 
 @Component({
   standalone: true,
@@ -36,7 +37,7 @@ export class HomeComponent {
     });
   }
   formGroup: FormGroup;
-  events: any[] = [];
+  events: eventType[] = [];
   value: string = '';
   items: string[] = [];
   cities: any[] = [

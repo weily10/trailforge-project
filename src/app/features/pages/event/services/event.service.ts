@@ -1,16 +1,17 @@
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Injectable } from '@angular/core';
+import { eventType } from '../../../../models/eventType.model';
 
 @Injectable({
   providedIn: 'root',
 })
 export class EventService {
-  private apiUrl = 'http://localhost:8080/api/events/add';
+  private apiUrl = 'http://localhost:8080/api/events/save';
 
   constructor(private http: HttpClient) {}
 
-  saveEvent(eventData: any): Observable<any> {
+  saveEvent(eventData: FormData): Observable<any> {
     return this.http.post(this.apiUrl, eventData);
   }
 
