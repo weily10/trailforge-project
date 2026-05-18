@@ -20,6 +20,7 @@ import { DashboardLayoutComponent } from './layouts/dashboard-layout/dashboard-l
 import { Toast, ToastModule } from 'primeng/toast';
 import { EventComponent } from './features/pages/event/event.component';
 import { FormsModule } from '@angular/forms';
+import { EventDetailComponent } from './features/pages/event/event-detail/event-detail.component';
 
 @NgModule({
   declarations: [AppComponent, AuthLayoutComponent, DashboardLayoutComponent],
@@ -27,6 +28,7 @@ import { FormsModule } from '@angular/forms';
     BrowserModule,
     AppRoutingModule,
     HomeComponent,
+    EventDetailComponent,
     AutoCompleteModule,
     HttpClientModule,
     BrowserAnimationsModule,

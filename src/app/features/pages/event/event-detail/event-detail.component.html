@@ -1,0 +1,28 @@
+<form *ngIf='eventData' class="h-full">
+
+    <h1>
+        {{eventData.title}}
+    </h1>
+    <div class="flex gap-3 ">
+        <div class="w-6">
+            <div class="bg-cover bg-no-repeat bg-center  border-round h-15rem w-full"
+                [ngStyle]="{'background-image': 'url('+eventData.imgUrl+')' }">
+            </div>
+        </div>
+        <div class="flex flex-column gap-3">
+            <div>
+                <div class="text-black-alpha-90">Date/Time</div>
+                <div>{{eventData.date | date:'medium'}}</div>
+            </div>
+            <div>
+                <div class="font-bold">Description</div>
+                <div>{{eventData.summary}}</div>
+            </div>
+        </div>
+    </div>
+    <div class="relative">
+         <div class="fixed bottom-0 text-center  p-3 bg-white z-10">
+            <p-button label="Join" (click)="onSubmit()" />
+        </div>
+    </div>
+ </form>

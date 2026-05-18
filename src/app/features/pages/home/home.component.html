@@ -5,7 +5,7 @@
 
   <div class="grid">
     <div *ngFor="let item of events; let i = index" class="sm:col-12  md:col-6 "  >
-      <p-card [header]="item.title??''" >
+      <p-card [header]="item.title??''" (click)="enterDetailPage(item)" class="cursor-pointer">
         <ng-template pTemplate="header">
           <div class="overflow-hidden">
             <div class="bg-cover bg-no-repeat bg-center  border-round h-15rem w-full"
@@ -13,24 +13,29 @@
             </div>
 
         </ng-template>
-
+ 
         <div class="flex flex-column gap-2">
+
           <div>Location: <span class="font-bold">{{item.location}}</span></div>
           <div> Date: <span class="font-bold">{{item.date | date:'medium'}}</span> </div>
-          <div> Description: <span class="font-bold">{{item.summary}}</span></div>
+          
           <div> Attenders: <span class="font-bold">{{item.attenders}}</span></div>
+          <div> Description: <span class="font-bold">
+              <div [innerHTML]="item.summary"></div>
+            </span></div>
         </div>
-        <ng-template pTemplate="footer">
+        <!-- <ng-template pTemplate="footer">
           <div class="flex justify-content-end gap-3 mt-1">
             <p-button severity="success" [rounded]="true" [outlined]="true" label="Details" />
-            <p-button severity="success" [rounded]="true" label="Join" />
+            <p-button severity="success" [rounded]="true" label="Join" (onClick)="joinEvent($event)" />
           </div>
-        </ng-template>
+        </ng-template> -->
       </p-card>
     </div>
 
   </div>
 
+  <!-- <p-confirmDialog acceptButtonStyleClass="bg-green-800 border-none hover:bg-green-600"/> -->
 
 </div>
 

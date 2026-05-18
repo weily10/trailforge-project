@@ -8,6 +8,7 @@ import { DashboardLayoutComponent } from './layouts/dashboard-layout/dashboard-l
 import { RegisterComponent } from './features/pages/register/register.component';
 import { authGuard } from './core/guards/auth.guards';
 import { EventComponent } from './features/pages/event/event.component';
+import { EventDetailComponent } from './features/pages/event/event-detail/event-detail.component';
 
 const routes: Routes = [
   {
@@ -32,6 +33,10 @@ const routes: Routes = [
       {
         path: 'event',
         component: EventComponent,
+      },
+      {
+        path: 'event-detail/:id',
+        component: EventDetailComponent,
       },
     ],
   },

@@ -20,6 +20,7 @@ import { FileUploadModule } from 'primeng/fileupload';
 import { ToastModule } from 'primeng/toast';
 import { CalendarModule } from 'primeng/calendar';
 import { EditorModule } from 'primeng/editor';
+import { ConfirmDialogModule } from 'primeng/confirmdialog';
 
 @NgModule({
   declarations: [],
@@ -64,6 +65,7 @@ import { EditorModule } from 'primeng/editor';
     ToastModule,
     CalendarModule,
     EditorModule,
+    ConfirmDialogModule,
   ],
 })
 export class SharedModule {}

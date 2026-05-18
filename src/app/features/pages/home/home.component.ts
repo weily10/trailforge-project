@@ -8,6 +8,7 @@ import { SharedModule } from '../../../shared/components/shared.module';
 import { Router } from '@angular/router';
 import { EventService } from '../event/services/event.service';
 import { eventType } from 'src/app/models/eventType.model';
+import { ConfirmationService } from 'primeng/api';
 
 @Component({
   standalone: true,
@@ -15,9 +16,11 @@ import { eventType } from 'src/app/models/eventType.model';
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css'],
   imports: [FormsModule, CommonModule, ReactiveFormsModule, SharedModule],
+  providers: [ConfirmationService],
 })
 export class HomeComponent {
   constructor(
+    private confirmationService: ConfirmationService,
     private eventService: EventService,
     private readonly MainService: MainService,
     private fb: FormBuilder,
@@ -86,7 +89,23 @@ export class HomeComponent {
     this.router.navigate(['/event']);
   }
 
+  enterDetailPage(item: eventType) {
+    console.log('item', item);
+    const id = item.id;
+
+    this.router.navigate(['/event-detail', id]);
+  }
+
   ngOnInit() {
     this.loadItems();
+  }
+
+  joinEvent(event: Event) {
+    this.confirmationService.confirm({
+      target: event.target as EventTarget,
+      message: 'Are you sure you want to join this event??',
+      header: 'Confirmation',
+      icon: 'pi pi-exclamation-triangle',
+    });
   }
 }
