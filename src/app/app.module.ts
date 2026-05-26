@@ -21,6 +21,7 @@ import { Toast, ToastModule } from 'primeng/toast';
 import { EventComponent } from './features/pages/event/event.component';
 import { FormsModule } from '@angular/forms';
 import { EventDetailComponent } from './features/pages/event/event-detail/event-detail.component';
+import { LeafletModule } from '@asymmetrik/ngx-leaflet'; // ← add this
 
 @NgModule({
   declarations: [AppComponent, AuthLayoutComponent, DashboardLayoutComponent],
@@ -37,6 +38,7 @@ import { EventDetailComponent } from './features/pages/event/event-detail/event-
     SidebarModule,
     ToastModule,
     FormsModule,
+    LeafletModule,
   ],
   providers: [
     provideAnimations(),

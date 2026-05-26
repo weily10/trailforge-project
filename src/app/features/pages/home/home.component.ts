@@ -65,6 +65,8 @@ export class HomeComponent {
   loadItems() {
     this.eventService.getEvents().subscribe({
       next: (data) => {
+        console.log('data', data);
+
         this.events = data;
       },
       error: (err) => {

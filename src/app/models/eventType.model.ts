@@ -2,7 +2,7 @@ export class eventType {
   id?: string | null;
   imgUrl?: string | null;
   title!: string | null;
-  attenders!: string | null;
+  attenders?: number | null;
   date!: Date | null;
   location!: string | null;
   summary!: string | null;
