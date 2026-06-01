@@ -23,8 +23,10 @@ export class EventService {
     return this.http.get<any>(this.apiUrl + `/${id}`);
   }
 
-  // joinEvent(userId: string, eventId: string): Observable<any> {
-  //   const payload = { userId: userId };
-  //   return this.http.post(this.apiUrl + `/${eventId}` + '/join', payload);
-  // }
+  joinEvent(userId: string, eventId: string): Observable<any> {
+    // Generates: http://localhost:8080/api/events/12345/join?userId=67890
+    const url = `${this.apiUrl}/${eventId}/join?userId=${userId}`;
+
+    return this.http.post<any>(url, {});
+  }
 }

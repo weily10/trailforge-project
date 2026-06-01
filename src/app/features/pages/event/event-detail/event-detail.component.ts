@@ -15,6 +15,8 @@ import * as L from 'leaflet';
   styleUrls: ['./event-detail.component.css'],
 })
 export class EventDetailComponent {
+  eventId!: string;
+  userId: string = '1223';
   constructor(
     private route: ActivatedRoute,
     private eventService: EventService,
@@ -23,6 +25,7 @@ export class EventDetailComponent {
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
+    this.eventId = id || '';
 
     if (id) {
       this.eventService.getEventById(id).subscribe((data) => {
@@ -46,7 +49,19 @@ export class EventDetailComponent {
   };
 
   onSubmit() {
-    console.log();
+    if (!this.eventId) {
+      alert('no event found');
+      return;
+    }
+    this.eventService.joinEvent(this.userId, this.eventId).subscribe({
+      next: (res) => {
+        console.log(res);
+        alert('joined successfully');
+      },
+      error: (err) => {
+        alert(err.error);
+      },
+    });
 
     // this.eventService.joinEvent;
   }
