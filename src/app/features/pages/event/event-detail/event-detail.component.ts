@@ -17,6 +17,7 @@ import * as L from 'leaflet';
 export class EventDetailComponent {
   eventId!: string;
   userId: string = '1223';
+  attendees: any[] = [];
   constructor(
     private route: ActivatedRoute,
     private eventService: EventService,
@@ -34,6 +35,24 @@ export class EventDetailComponent {
         this.eventData = data;
       });
     }
+
+    this.loadAttendees();
+  }
+
+  loadAttendees(): void {
+    // this.isLoading = true;
+
+    this.eventService
+      .getAttendees(this.eventId)
+      .pipe()
+      .subscribe({
+        next: (attendees) => {
+          console.log('attendees', attendees);
+          this.attendees = attendees;
+          // this.attendeesList = attendees;
+          // this.isLoading = false;
+        },
+      });
   }
 
   myLocation = L.latLng(25.033964, 121.564468); // Example: Taipei 101

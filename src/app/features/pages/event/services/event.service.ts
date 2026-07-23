@@ -29,4 +29,9 @@ export class EventService {
 
     return this.http.post<any>(url, {});
   }
+
+  getAttendees(eventId: string): Observable<any[]> {
+    const url = `${this.apiUrl}/${eventId}/attendees`;
+    return this.http.get<any[]>(url, {});
+  }
 }
