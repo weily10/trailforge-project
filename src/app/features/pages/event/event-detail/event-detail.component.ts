@@ -74,7 +74,8 @@ export class EventDetailComponent {
     }
     this.eventService.joinEvent(this.userId, this.eventId).subscribe({
       next: (res) => {
-        console.log(res);
+        console.log('res1', res);
+        this.loadAttendees()
         alert('joined successfully');
       },
       error: (err) => {
@@ -83,5 +84,9 @@ export class EventDetailComponent {
     });
 
     // this.eventService.joinEvent;
+  }
+
+  onCancel(){
+    
   }
 }

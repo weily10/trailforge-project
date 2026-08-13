@@ -6,4 +6,8 @@ export class eventType {
   date!: Date | null;
   location!: string | null;
   summary!: string | null;
+  hostUserName?: {
+    email:string | null;
+    
+  }
 }
