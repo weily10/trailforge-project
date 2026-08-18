@@ -36,7 +36,7 @@ export class EventComponent {
     this.eventForm = this.fb.group({
       fileSource: [null],
       title: ['', Validators.required],
-      attenders: ['', Validators.required],
+      attenders: [''],
       date: ['', Validators.required],
       location: ['', Validators.required],
       summary: ['', Validators.required],
