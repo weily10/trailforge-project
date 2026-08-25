@@ -1,28 +1,49 @@
 <div class="p-panel-content">
-  <div class="flex  text-2xl font-bold mb-1 bpaas-flow-header-title mb-4">
-    <p-button type="button"   (click)="toEventPage()"  severity="success" [rounded]="true" label="Create an event"></p-button>
-   </div>
+  <div class="flex text-2xl font-bold mb-1 bpaas-flow-header-title mb-4">
+    <p-button
+      type="button"
+      (click)="toEventPage()"
+      severity="success"
+      [rounded]="true"
+      label="Create an event"
+    ></p-button>
+  </div>
 
   <div class="grid">
-    <div *ngFor="let item of events; let i = index" class="sm:col-12  md:col-6 "  >
-      <p-card [header]="item.title??''" (click)="enterDetailPage(item)" class="cursor-pointer">
+    <div *ngFor="let item of events; let i = index" class="sm:col-12 md:col-6">
+      <p-card
+        *ngIf="item.active == 1"
+        [header]="item.title ?? ''"
+        (click)="enterDetailPage(item)"
+        class="cursor-pointer"
+      >
         <ng-template pTemplate="header">
           <div class="overflow-hidden">
-            <div class="bg-cover bg-no-repeat bg-center  border-round h-15rem w-full"
-              [ngStyle]="{'background-image': 'url('+item.imgUrl+')' }"></div>  
-            </div>
-
+            <div
+              class="bg-cover bg-no-repeat bg-center border-round h-15rem w-full"
+              [ngStyle]="{ 'background-image': 'url(' + item.imgUrl + ')' }"
+            ></div>
+          </div>
         </ng-template>
- 
-        <div class="flex flex-column gap-2">
 
-          <div>Location: <span class="font-bold">{{item.location}}</span></div>
-          <div> Date: <span class="font-bold">{{item.date | date:'medium'}}</span> </div>
-          
-          <div> Attenders: <span class="font-bold">{{item.attenders}}</span></div>
-          <div> Description: <span class="font-bold">
+        <div class="flex flex-column gap-2">
+          <div>
+            Location: <span class="font-bold">{{ item.location }}</span>
+          </div>
+          <div>
+            Date:
+            <span class="font-bold">{{ item.date | date: "medium" }}</span>
+          </div>
+
+          <div>
+            Attenders: <span class="font-bold">{{ item.attenders }}</span>
+          </div>
+          <div>
+            Description:
+            <span class="font-bold">
               <div [innerHTML]="item.summary"></div>
-            </span></div>
+            </span>
+          </div>
         </div>
         <!-- <ng-template pTemplate="footer">
           <div class="flex justify-content-end gap-3 mt-1">
@@ -32,14 +53,10 @@
         </ng-template> -->
       </p-card>
     </div>
-
   </div>
 
   <!-- <p-confirmDialog acceptButtonStyleClass="bg-green-800 border-none hover:bg-green-600"/> -->
-
 </div>
-
-
 
 <!-- <p-autoComplete
     [(ngModel)]="value"

@@ -34,4 +34,11 @@ export class EventService {
     const url = `${this.apiUrl}/${eventId}/attendees`;
     return this.http.get<any[]>(url, {});
   }
+
+  cancelEvent(eventId: string, hostId: string): Observable<any> {
+    console.log(eventId,'host',hostId);
+    
+  const url = `${this.apiUrl}/${eventId}/${hostId}/cancelEvent`;
+  return this.http.put<any>(url, {});
+}
 }

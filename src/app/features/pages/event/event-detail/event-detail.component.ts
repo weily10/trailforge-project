@@ -7,6 +7,8 @@ import { EventService } from '../services/event.service';
 import { eventType } from 'src/app/models/eventType.model';
 import { LeafletModule } from '@asymmetrik/ngx-leaflet'; // 1. Import it here
 import * as L from 'leaflet';
+import { Router } from '@angular/router';
+
 @Component({
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, SharedModule, LeafletModule],
@@ -18,7 +20,9 @@ export class EventDetailComponent {
   eventId!: string;
   userId: string = '1223';
   attendees: any[] = [];
+  
   constructor(
+    private router: Router,
     private route: ActivatedRoute,
     private eventService: EventService,
   ) {}
@@ -87,6 +91,17 @@ export class EventDetailComponent {
   }
 
   onCancel(){
+    console.log('dsada',this.eventData?.hostUserName?.id!, this.eventData?.id!);
+    
+    this.eventService.cancelEvent(this.eventData?.id!,this.eventData?.hostUserName?.id!).subscribe({
+      next: (res) => {
+         this.loadAttendees()
+        this.router.navigate(['/'])
+      },
+      error: (err) => {
+        console.log(err.error);
+       },
+    });
     
   }
 }
