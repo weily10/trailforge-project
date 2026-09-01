@@ -9,13 +9,13 @@
     ></p-button>
   </div>
 
-  <div class="grid gap-2">
+  <div class="grid">
     <ng-container *ngFor="let item of events; let i = index" class="col-6">
       <p-card
         *ngIf="item.active == 1"
         [header]="item.title ?? ''"
         (click)="enterDetailPage(item)"
-        class="cursor-pointer col-12 lg:col"
+        class="cursor-pointer col-12 lg:col-4"
       >
         <ng-template pTemplate="header">
           <div class="overflow-hidden">
