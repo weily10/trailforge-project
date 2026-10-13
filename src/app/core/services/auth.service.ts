@@ -18,6 +18,8 @@ export class AuthService {
   }
 
   login(credentials: User): Observable<User> {
+    console.log('getting url', `${this.apiUrl}/login`);
+    
     // This sends a POST request to http://localhost:8080/api/users/login
     return this.http.post(`${this.apiUrl}/login`, credentials).pipe(
       tap((response: any) => {
