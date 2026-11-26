@@ -1,28 +1,16 @@
 <div class="p-panel-content">
   <div class="flex text-2xl font-bold mb-1 bpaas-flow-header-title mb-4">
-    <p-button
-      type="button"
-      (click)="toEventPage()"
-      severity="success"
-      [rounded]="true"
-      label="Create an event"
-    ></p-button>
+    <p-button type="button" (click)="toEventPage()" [rounded]="true" label="Create an event"></p-button>
   </div>
 
   <div class="grid">
     <ng-container *ngFor="let item of events; let i = index" class="col-6">
-      <p-card
-        *ngIf="item.active == 1"
-        [header]="item.title ?? ''"
-        (click)="enterDetailPage(item)"
-        class="cursor-pointer col-12 lg:col-4"
-      >
+      <p-card *ngIf="item.active == 1" [header]="item.title ?? ''" (click)="enterDetailPage(item)"
+        class="cursor-pointer col-12 lg:col-4">
         <ng-template pTemplate="header">
           <div class="overflow-hidden">
-            <div
-              class="bg-cover bg-no-repeat bg-center border-round h-15rem w-full"
-              [ngStyle]="{ 'background-image': 'url(' + item.imgUrl + ')' }"
-            ></div>
+            <div class="bg-cover bg-no-repeat bg-center border-round h-15rem w-full"
+              [ngStyle]="{ 'background-image': 'url(' + item.imgUrl + ')' }"></div>
           </div>
         </ng-template>
 

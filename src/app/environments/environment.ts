@@ -6,7 +6,7 @@ export const environment = {
   // consoleLogDisabled: false,
   // siteName: 'Webflow',
   // apiMock: true,
-  apiEndpoint: 'http://localhost:8080/wpgflow-service/service/v1',
+  apiEndpoint: 'http://localhost:8080',
   // apiMock: false,
   // apiKey: 'd64da22ef36948e2a7633748fe0a8a8c',
   // clientId: '27cf570f-7a2e-42f3-bc82-344d5cf83590',

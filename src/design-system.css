@@ -1,0 +1,825 @@
+/* ==========================================================================
+   design-system.css
+   Single source of truth for color, type, spacing and PrimeNG overrides.
+   Load AFTER the PrimeNG theme css (angular.json "styles" array, or
+   @import at the end of styles.css).
+
+   Edit the TOKENS section only; everything below reads from it.
+   ========================================================================== */
+
+/* Font: IBM Plex Sans + Plex Mono. Swap for any font, or self-host it. */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+/* ==========================================================================
+   1. TOKENS
+   ========================================================================== */
+:root {
+  /* ---- Brand (primary) scale: change these 10 values to rebrand ---- */
+  --brand-50: #effaf4;
+  --brand-100: #d5f2e3;
+  --brand-200: #aee5ca;
+  --brand-300: #79d1ab;
+  --brand-400: #3fb886;
+  --brand-500: #1f9d6b;
+  --brand-600: #138057;
+  --brand-700: #106648;
+  --brand-800: #0f523b;
+  --brand-900: #0c4130;
+
+  /* ---- Neutrals ---- */
+  --neutral-0: #ffffff;
+  --neutral-50: #f8f9fa;
+  --neutral-100: #f1f3f5;
+  --neutral-200: #e4e7eb;
+  --neutral-300: #cfd4da;
+  --neutral-400: #9aa3ad;
+  --neutral-500: #6b7580;
+  --neutral-600: #4b5560;
+  --neutral-700: #343c45;
+  --neutral-800: #1f252c;
+  --neutral-900: #12161b;
+
+  /* ---- Status ---- */
+  --success-500: #2f9e63;
+  --success-100: #dff3e8;
+  --warn-500: #d98a1c;
+  --warn-100: #fbefd9;
+  --danger-500: #d64545;
+  --danger-100: #fbe4e4;
+  --info-500: #2a74a8;
+  --info-100: #d6e9f5;
+
+  /* ---- Semantic roles (these are what components use) ---- */
+  --ds-primary: var(--brand-600);
+  --ds-primary-hover: var(--brand-700);
+  --ds-primary-active: var(--brand-800);
+  --ds-primary-soft: var(--brand-50);
+  --ds-primary-ring: color-mix(in srgb, var(--brand-500) 25%, transparent);
+  --ds-on-primary: #ffffff;
+
+  --ds-bg: var(--neutral-50);
+  /* page */
+  --ds-surface: var(--neutral-0);
+  /* cards, dialogs, panels */
+  --ds-surface-muted: var(--neutral-100);
+  /* inputs, table header */
+  --ds-surface-hover: var(--neutral-200);
+  --ds-border: var(--neutral-200);
+  --ds-border-strong: var(--neutral-300);
+
+  --ds-text: var(--neutral-800);
+  --ds-text-muted: var(--neutral-500);
+  --ds-text-disabled: var(--neutral-400);
+
+  /* ---- Typography ---- */
+  --ds-font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ds-font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --ds-text-xs: 0.75rem;
+  /* 12 */
+  --ds-text-sm: 0.875rem;
+  /* 14 */
+  --ds-text-base: 1rem;
+  /* 16 */
+  --ds-text-lg: 1.125rem;
+  /* 18 */
+  --ds-text-xl: 1.375rem;
+  /* 22 */
+  --ds-text-2xl: 1.75rem;
+  /* 28 */
+
+  --ds-weight-regular: 400;
+  --ds-weight-medium: 500;
+  --ds-weight-semibold: 600;
+
+  --ds-leading-tight: 1.25;
+  --ds-leading-body: 1.55;
+
+  /* ---- Shape, depth, motion ---- */
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-radius-pill: 999px;
+
+  --ds-shadow-sm: 0 1px 2px rgba(18, 22, 27, 0.06);
+  --ds-shadow-md: 0 4px 12px rgba(18, 22, 27, 0.08);
+  --ds-shadow-lg: 0 12px 32px rgba(18, 22, 27, 0.14);
+
+  --ds-focus-ring: 0 0 0 3px var(--ds-primary-ring);
+  --ds-transition: 150ms ease;
+
+  --ds-control-height: 2.5rem;
+}
+
+/* ---- Dark theme: add class="app-dark" to <html> (or <body>) ---- */
+:root.app-dark,
+.app-dark {
+  --ds-primary: var(--brand-400);
+  --ds-primary-hover: var(--brand-300);
+  --ds-primary-active: var(--brand-200);
+  --ds-primary-soft: color-mix(in srgb, var(--brand-400) 16%, transparent);
+  --ds-primary-ring: color-mix(in srgb, var(--brand-400) 35%, transparent);
+  --ds-on-primary: var(--neutral-900);
+
+  --ds-bg: var(--neutral-900);
+  --ds-surface: var(--neutral-800);
+  --ds-surface-muted: #282f37;
+  --ds-surface-hover: var(--neutral-700);
+  --ds-border: var(--neutral-700);
+  --ds-border-strong: var(--neutral-600);
+
+  --ds-text: var(--neutral-100);
+  --ds-text-muted: var(--neutral-400);
+  --ds-text-disabled: var(--neutral-500);
+
+  --ds-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --ds-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --ds-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================================================
+   2. BRIDGE: map tokens onto PrimeNG's own CSS variables
+   Covers both generations so it works whichever PrimeNG version you run:
+   - legacy (v10-v17 themes): --primary-color, --surface-*, --text-color ...
+   - new theming (v18+):      --p-primary-color, --p-surface-* ...
+   ========================================================================== */
+:root,
+:root.app-dark {
+  /* legacy */
+  --primary-color: var(--ds-primary);
+  --primary-color-text: var(--ds-on-primary);
+  --text-color: var(--ds-text);
+  --text-color-secondary: var(--ds-text-muted);
+  --surface-ground: var(--ds-bg);
+  --surface-section: var(--ds-bg);
+  --surface-card: var(--ds-surface);
+  --surface-overlay: var(--ds-surface);
+  --surface-border: var(--ds-border);
+  --surface-hover: var(--ds-surface-hover);
+  --font-family: var(--ds-font-sans);
+  --border-radius: var(--ds-radius-md);
+  --focus-ring: var(--ds-focus-ring);
+
+  /* v18+ */
+  --p-primary-color: var(--ds-primary);
+  --p-primary-hover-color: var(--ds-primary-hover);
+  --p-primary-active-color: var(--ds-primary-active);
+  --p-primary-contrast-color: var(--ds-on-primary);
+  --p-text-color: var(--ds-text);
+  --p-text-muted-color: var(--ds-text-muted);
+  --p-content-background: var(--ds-surface);
+  --p-content-border-color: var(--ds-border);
+  --p-content-hover-background: var(--ds-surface-hover);
+  --p-form-field-background: var(--ds-surface-muted);
+  --p-form-field-border-color: transparent;
+  --p-form-field-focus-border-color: var(--ds-primary);
+  --p-form-field-border-radius: var(--ds-radius-md);
+  --p-focus-ring-color: var(--ds-primary-ring);
+  --p-border-radius-md: var(--ds-radius-md);
+  --p-overlay-select-background: var(--ds-surface);
+  --p-overlay-modal-background: var(--ds-surface);
+}
+
+/* ==========================================================================
+   3. BASE
+   ========================================================================== */
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background: var(--ds-bg);
+  color: var(--ds-text);
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 0.5em;
+  font-weight: var(--ds-weight-semibold);
+  line-height: var(--ds-leading-tight);
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: var(--ds-text-2xl);
+}
+
+h2 {
+  font-size: var(--ds-text-xl);
+}
+
+h3 {
+  font-size: var(--ds-text-lg);
+}
+
+h4 {
+  font-size: var(--ds-text-base);
+}
+
+a {
+  color: var(--ds-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--ds-font-mono);
+  font-size: 0.9em;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* PrimeNG components inherit the app font */
+.p-component,
+.p-component * {
+  font-family: var(--ds-font-sans);
+}
+
+/* ==========================================================================
+   4. PRIMENG COMPONENT OVERRIDES
+   Selectors list the classic (.p-dropdown) and new (.p-select) names together.
+   ========================================================================== */
+
+/* ---- Button ---- */
+.p-button {
+  min-height: var(--ds-control-height);
+  border-radius: var(--ds-radius-md);
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-weight-medium);
+  background: var(--ds-primary);
+  border: 1px solid var(--ds-primary);
+  color: var(--ds-on-primary);
+  transition: background var(--ds-transition), border-color var(--ds-transition), box-shadow var(--ds-transition);
+}
+
+.p-button:not(:disabled):hover {
+  background: var(--ds-primary-hover);
+  border-color: var(--ds-primary-hover);
+}
+
+.p-button:not(:disabled):active {
+  background: var(--ds-primary-active);
+  border-color: var(--ds-primary-active);
+}
+
+.p-button:focus-visible {
+  box-shadow: var(--ds-focus-ring);
+}
+
+.p-button:disabled {
+  opacity: 0.5;
+}
+
+/* Secondary / outlined / text variants */
+.p-button.p-button-secondary,
+.p-button.p-button-outlined {
+  background: transparent;
+  color: var(--ds-primary);
+  border-color: var(--ds-border-strong);
+}
+
+.p-button.p-button-secondary:not(:disabled):hover,
+.p-button.p-button-outlined:not(:disabled):hover {
+  background: var(--ds-primary-soft);
+  border-color: var(--ds-primary);
+}
+
+.p-button.p-button-text {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ds-primary);
+}
+
+.p-button.p-button-text:not(:disabled):hover {
+  background: var(--ds-primary-soft);
+}
+
+/* Severity variants */
+.p-button.p-button-success {
+  background: var(--success-500);
+  border-color: var(--success-500);
+  color: #fff;
+}
+
+.p-button.p-button-warn,
+.p-button.p-button-warning {
+  background: var(--warn-500);
+  border-color: var(--warn-500);
+  color: #fff;
+}
+
+.p-button.p-button-danger {
+  background: var(--danger-500);
+  border-color: var(--danger-500);
+  color: #fff;
+}
+
+.p-button.p-button-success:not(:disabled):hover,
+.p-button.p-button-warn:not(:disabled):hover,
+.p-button.p-button-warning:not(:disabled):hover,
+.p-button.p-button-danger:not(:disabled):hover {
+  filter: brightness(0.92);
+}
+
+/* ---- Text inputs, textarea, number, password ---- */
+.p-inputtext,
+.p-inputnumber-input,
+.p-password-input,
+.p-textarea {
+  min-height: var(--ds-control-height);
+  padding: 0.5rem 0.875rem;
+  background: var(--ds-surface-muted);
+  color: var(--ds-text);
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-md);
+  font-size: var(--ds-text-sm);
+  transition: background var(--ds-transition), border-color var(--ds-transition), box-shadow var(--ds-transition);
+}
+
+.p-inputtext::placeholder {
+  color: var(--ds-text-muted);
+}
+
+.p-inputtext:enabled:hover {
+  background: var(--ds-surface-hover);
+}
+
+.p-inputtext:enabled:focus {
+  background: var(--ds-surface);
+  border-color: var(--ds-primary);
+  box-shadow: var(--ds-focus-ring);
+  outline: none;
+}
+
+.p-inputtext.ng-invalid.ng-touched,
+.p-inputtext.p-invalid {
+  border-color: var(--danger-500);
+}
+
+.p-inputtext:disabled {
+  color: var(--ds-text-disabled);
+  opacity: 0.7;
+}
+
+/* Input group (the original snippet) */
+.p-inputgroup-addon {
+  background: var(--ds-surface-muted);
+  color: var(--ds-text-muted);
+  border-color: var(--ds-border);
+}
+
+/* ---- Select / Dropdown / MultiSelect / AutoComplete ---- */
+.p-dropdown,
+.p-select,
+.p-multiselect,
+.p-autocomplete-input,
+.p-calendar .p-inputtext,
+.p-datepicker-input {
+  background: var(--ds-surface-muted);
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-md);
+  transition: background var(--ds-transition), border-color var(--ds-transition), box-shadow var(--ds-transition);
+}
+
+.p-dropdown:not(.p-disabled):hover,
+.p-select:not(.p-disabled):hover,
+.p-multiselect:not(.p-disabled):hover {
+  background: var(--ds-surface-hover);
+}
+
+.p-dropdown:not(.p-disabled).p-focus,
+.p-select:not(.p-disabled).p-focus,
+.p-multiselect:not(.p-disabled).p-focus {
+  background: var(--ds-surface);
+  border-color: var(--ds-primary);
+  box-shadow: var(--ds-focus-ring);
+}
+
+/* Overlay panels (dropdown lists, menus, date pickers) */
+.p-dropdown-panel,
+.p-select-overlay,
+.p-multiselect-panel,
+.p-datepicker-panel,
+.p-datepicker,
+.p-menu,
+.p-tieredmenu,
+.p-contextmenu,
+.p-autocomplete-panel,
+.p-autocomplete-overlay {
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-lg);
+}
+
+/* Items inside overlays */
+.p-dropdown-item,
+.p-select-option,
+.p-multiselect-item,
+.p-multiselect-option,
+.p-menuitem-content,
+.p-autocomplete-option {
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-text);
+  transition: background var(--ds-transition);
+}
+
+.p-dropdown-item:not(.p-highlight):hover,
+.p-select-option:not(.p-select-option-selected):hover,
+.p-multiselect-option:hover,
+.p-menuitem-content:hover,
+.p-autocomplete-option:hover {
+  background: var(--ds-surface-muted);
+}
+
+.p-dropdown-item.p-highlight,
+.p-select-option.p-select-option-selected,
+.p-multiselect-option.p-multiselect-option-selected {
+  background: var(--ds-primary-soft);
+  color: var(--ds-primary);
+  font-weight: var(--ds-weight-medium);
+}
+
+/* ---- Checkbox, radio, switch ---- */
+.p-checkbox .p-checkbox-box,
+.p-radiobutton .p-radiobutton-box {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-border-strong);
+  transition: all var(--ds-transition);
+}
+
+.p-checkbox .p-checkbox-box {
+  border-radius: var(--ds-radius-sm);
+}
+
+.p-checkbox:not(.p-checkbox-disabled) .p-checkbox-box:hover,
+.p-radiobutton:not(.p-radiobutton-disabled) .p-radiobutton-box:hover {
+  border-color: var(--ds-primary);
+}
+
+.p-checkbox .p-checkbox-box.p-highlight,
+.p-checkbox.p-checkbox-checked .p-checkbox-box,
+.p-radiobutton .p-radiobutton-box.p-highlight,
+.p-radiobutton.p-radiobutton-checked .p-radiobutton-box {
+  background: var(--ds-primary);
+  border-color: var(--ds-primary);
+  color: var(--ds-on-primary);
+}
+
+.p-inputswitch .p-inputswitch-slider,
+.p-toggleswitch .p-toggleswitch-slider {
+  background: var(--ds-border-strong);
+}
+
+.p-inputswitch.p-inputswitch-checked .p-inputswitch-slider,
+.p-toggleswitch.p-toggleswitch-checked .p-toggleswitch-slider {
+  background: var(--ds-primary);
+}
+
+/* ---- Card / Panel / Fieldset ---- */
+.p-card,
+.p-panel,
+.p-fieldset {
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.p-card .p-card-title {
+  font-size: var(--ds-text-lg);
+  font-weight: var(--ds-weight-semibold);
+}
+
+.p-card .p-card-subtitle {
+  color: var(--ds-text-muted);
+}
+
+.p-panel .p-panel-header {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg) var(--ds-radius-lg) 0 0;
+  font-weight: var(--ds-weight-semibold);
+}
+
+/* ---- DataTable ---- */
+.p-datatable .p-datatable-thead>tr>th {
+  background: var(--ds-surface-muted);
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-xs);
+  font-weight: var(--ds-weight-semibold);
+  border-color: var(--ds-border);
+  padding: 0.75rem 1rem;
+}
+
+.p-datatable .p-datatable-tbody>tr {
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  transition: background var(--ds-transition);
+}
+
+.p-datatable .p-datatable-tbody>tr>td {
+  border-color: var(--ds-border);
+  padding: 0.75rem 1rem;
+}
+
+.p-datatable.p-datatable-hoverable .p-datatable-tbody>tr:not(.p-highlight):hover {
+  background: var(--ds-surface-muted);
+}
+
+.p-datatable .p-datatable-tbody>tr.p-highlight {
+  background: var(--ds-primary-soft);
+  color: var(--ds-text);
+}
+
+.p-datatable.p-datatable-striped .p-datatable-tbody>tr:nth-child(even) {
+  background: color-mix(in srgb, var(--ds-surface-muted) 50%, var(--ds-surface));
+}
+
+/* ---- Paginator ---- */
+.p-paginator {
+  background: var(--ds-surface);
+  border: 0;
+  color: var(--ds-text-muted);
+}
+
+.p-paginator .p-paginator-page,
+.p-paginator .p-paginator-next,
+.p-paginator .p-paginator-prev,
+.p-paginator .p-paginator-first,
+.p-paginator .p-paginator-last {
+  border-radius: var(--ds-radius-md);
+  color: var(--ds-text-muted);
+}
+
+.p-paginator .p-paginator-page.p-highlight,
+.p-paginator .p-paginator-page.p-paginator-page-selected {
+  background: var(--ds-primary-soft);
+  color: var(--ds-primary);
+  font-weight: var(--ds-weight-semibold);
+}
+
+/* ---- Dialog / Drawer ---- */
+.p-dialog,
+.p-sidebar,
+.p-drawer {
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-lg);
+}
+
+.p-dialog .p-dialog-header {
+  background: transparent;
+  color: var(--ds-text);
+  padding: 1.25rem 1.5rem 0.75rem;
+  border-radius: var(--ds-radius-lg) var(--ds-radius-lg) 0 0;
+}
+
+.p-dialog .p-dialog-title {
+  font-size: var(--ds-text-lg);
+  font-weight: var(--ds-weight-semibold);
+}
+
+.p-dialog .p-dialog-content {
+  background: transparent;
+  color: var(--ds-text);
+  padding: 0 1.5rem 1.25rem;
+}
+
+.p-dialog .p-dialog-footer {
+  background: transparent;
+  padding: 0.75rem 1.5rem 1.25rem;
+}
+
+.p-dialog-mask.p-component-overlay,
+.p-overlay-mask {
+  background: color-mix(in srgb, var(--neutral-900) 55%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+/* ---- Tabs (TabView in v10-17, Tabs in v18+) ---- */
+.p-tabview .p-tabview-nav,
+.p-tablist-tab-list {
+  background: transparent;
+  border-color: var(--ds-border);
+}
+
+.p-tabview .p-tabview-nav li .p-tabview-nav-link,
+.p-tab {
+  background: transparent;
+  color: var(--ds-text-muted);
+  font-weight: var(--ds-weight-medium);
+  border-color: transparent;
+  transition: color var(--ds-transition), border-color var(--ds-transition);
+}
+
+.p-tabview .p-tabview-nav li:not(.p-highlight):not(.p-disabled):hover .p-tabview-nav-link,
+.p-tab:not(.p-tab-active):hover {
+  color: var(--ds-text);
+  background: transparent;
+}
+
+.p-tabview .p-tabview-nav li.p-highlight .p-tabview-nav-link,
+.p-tab.p-tab-active {
+  color: var(--ds-primary);
+  border-color: var(--ds-primary);
+  background: transparent;
+}
+
+.p-tabview .p-tabview-panels,
+.p-tabpanels {
+  background: transparent;
+  color: var(--ds-text);
+}
+
+/* ---- Tag / Badge / Chip ---- */
+.p-tag {
+  border-radius: var(--ds-radius-pill);
+  padding: 0.15rem 0.6rem;
+  font-size: var(--ds-text-xs);
+  font-weight: var(--ds-weight-medium);
+  background: var(--ds-primary-soft);
+  color: var(--ds-primary);
+}
+
+.p-tag.p-tag-success {
+  background: var(--success-100);
+  color: var(--success-500);
+}
+
+.p-tag.p-tag-warn,
+.p-tag.p-tag-warning {
+  background: var(--warn-100);
+  color: var(--warn-500);
+}
+
+.p-tag.p-tag-danger {
+  background: var(--danger-100);
+  color: var(--danger-500);
+}
+
+.p-tag.p-tag-info {
+  background: var(--info-100);
+  color: var(--info-500);
+}
+
+.p-badge {
+  background: var(--ds-primary);
+  color: var(--ds-on-primary);
+}
+
+.p-chip {
+  background: var(--ds-surface-muted);
+  color: var(--ds-text);
+  border-radius: var(--ds-radius-pill);
+}
+
+/* ---- Toast / Message ---- */
+.p-toast .p-toast-message {
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  border: 1px solid var(--ds-border);
+  border-left-width: 4px;
+  border-radius: var(--ds-radius-md);
+  box-shadow: var(--ds-shadow-md);
+}
+
+.p-toast .p-toast-message.p-toast-message-success {
+  border-left-color: var(--success-500);
+}
+
+.p-toast .p-toast-message.p-toast-message-info {
+  border-left-color: var(--info-500);
+}
+
+.p-toast .p-toast-message.p-toast-message-warn {
+  border-left-color: var(--warn-500);
+}
+
+.p-toast .p-toast-message.p-toast-message-error {
+  border-left-color: var(--danger-500);
+}
+
+.p-message {
+  border-radius: var(--ds-radius-md);
+}
+
+.p-message.p-message-success {
+  background: var(--success-100);
+  color: var(--success-500);
+}
+
+.p-message.p-message-info {
+  background: var(--info-100);
+  color: var(--info-500);
+}
+
+.p-message.p-message-warn {
+  background: var(--warn-100);
+  color: var(--warn-500);
+}
+
+.p-message.p-message-error {
+  background: var(--danger-100);
+  color: var(--danger-500);
+}
+
+/* ---- Progress ---- */
+.p-progressbar {
+  background: var(--ds-surface-muted);
+  border-radius: var(--ds-radius-pill);
+}
+
+.p-progressbar .p-progressbar-value {
+  background: var(--ds-primary);
+}
+
+/* ---- Tooltip ---- */
+.p-tooltip .p-tooltip-text {
+  background: var(--neutral-800);
+  color: var(--neutral-50);
+  border-radius: var(--ds-radius-sm);
+  font-size: var(--ds-text-xs);
+  padding: 0.4rem 0.65rem;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.p-tooltip.p-tooltip-top .p-tooltip-arrow {
+  border-top-color: var(--neutral-800);
+}
+
+.p-tooltip.p-tooltip-bottom .p-tooltip-arrow {
+  border-bottom-color: var(--neutral-800);
+}
+
+.p-tooltip.p-tooltip-left .p-tooltip-arrow {
+  border-left-color: var(--neutral-800);
+}
+
+.p-tooltip.p-tooltip-right .p-tooltip-arrow {
+  border-right-color: var(--neutral-800);
+}
+
+/* ---- Menubar / Breadcrumb / Steps ---- */
+.p-menubar,
+.p-toolbar {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+}
+
+.p-breadcrumb {
+  background: transparent;
+  border: 0;
+}
+
+.p-steps .p-steps-item.p-highlight .p-steps-number,
+.p-stepper .p-stepper-number {
+  background: var(--ds-primary);
+  color: var(--ds-on-primary);
+}
+
+/* ==========================================================================
+   5. YOUR OWN COMPONENTS (examples; use the same tokens)
+   ========================================================================== */
+.search-box {
+  padding-left: 1rem;
+  max-width: 420px;
+}
+
+.search-box .p-inputtext {
+  border-radius: var(--ds-radius-pill);
+  padding-left: 2.75rem;
+}
+
+.search-box:focus-within i,
+.search-box:focus-within .p-inputicon {
+  color: var(--ds-primary);
+}

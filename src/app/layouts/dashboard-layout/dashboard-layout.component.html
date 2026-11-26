@@ -1,38 +1,37 @@
-<p-toolbar styleClass="border-0 m-0 p-2">
+<p-toolbar styleClass="border-0 m-0 p-2 h-5rem">
   <div class="p-toolbar-group-start">
     <div class="p-toolbar-group-end"><b>TrailForge</b></div>
 
-    <button
-      pButton
-      type="button"
-      icon="pi pi-bars"
-      label=""
-      class="ml-3 p-button-text"
-      (click)="toggleSidebar()"
-    ></button>
+    <button pButton type="button" icon="pi pi-bars" label="" class="ml-3 p-button-text md:hidden inline-flex"
+      (click)="toggleSidebar()"></button>
+    <div class="search-box">
+      <span class="p-input-icon-left w-full">
+        <i class="pi pi-search"></i>
+        <input type="text" pInputText class="w-full" placeholder="Search..." />
+      </span>
+    </div>
+
+  </div>
+  <div class="flex gap-5 flex-wrap">
+    <a routerLink="" class="menu-item"><span class="menu-label">Events</span>
+    </a>
+    <a routerLink="" class="menu-item"><span class="menu-label">Settings</span>
+    </a>
   </div>
   <div>
-    <button
-      pButton
-      class="p-button p-button-text"
-      icon="pi pi-sign-out"
-      (click)="logout()"
-    ></button>
+    <button pButton class="p-button p-button-text" icon="pi pi-sign-out" (click)="logout()"></button>
   </div>
+
 </p-toolbar>
-
-<div class="layout" [class.sidebar-collapsed]="!sidebarOpen">
-  <aside class="sidebar">
-    <nav class="menu">
-      <!-- <a routerLink="" class="menu-item"><span class="menu-icon pi pi-home pr-1"></span><span class="menu-label">Home</span> </a> -->
-      <a routerLink="/settings" class="menu-item"
-        ><span class="menu-icon pi pi-cog pr-1"></span
-        ><span class="menu-label">Settings</span></a
-      >
-    </nav>
-  </aside>
-
-  <main class="content">
-    <router-outlet></router-outlet>
-  </main>
-</div>
+<p-sidebar [modal]="false" [fullScreen]="true" [(visible)]="sidebarOpen" class="md:hidden inline-flex">
+  <a routerLink="" class="menu-item" (click)="sidebarOpen = false"><span class="menu-icon pi pi-home pr-1"></span><span
+      class="menu-label">Home</span>
+  </a>
+  <nav class="menu">
+    <a routerLink="/settings" class="menu-item" (click)="sidebarOpen = false"><span
+        class="menu-icon pi pi-cog pr-1"></span><span class="menu-label">Settings</span></a>
+  </nav>
+</p-sidebar>
+<main class="content">
+  <router-outlet></router-outlet>
+</main>
