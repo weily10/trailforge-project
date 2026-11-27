@@ -254,7 +254,7 @@ kbd {
 /* PrimeNG components inherit the app font */
 .p-component,
 .p-component * {
-  font-family: var(--ds-font-sans);
+  /* font-family: var(--ds-font-sans); */
 }
 
 /* ==========================================================================
