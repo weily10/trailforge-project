@@ -1,0 +1,209 @@
+
+/* ---- Header ---- */
+.events-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.events-title {
+  margin: 0;
+  font-size: var(--ds-text-2xl);
+}
+
+.events-subtitle {
+  margin: 0.25rem 0 0;
+  color: var(--ds-text-muted);
+}
+
+/* ---- Grid: as many 300px+ columns as fit, cards stretch to equal height ---- */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ---- Card ---- */
+.event-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow var(--ds-transition), border-color var(--ds-transition);
+}
+
+.event-card:hover {
+  border-color: var(--ds-border-strong);
+  box-shadow: var(--ds-shadow-md);
+}
+
+.event-card:focus-visible {
+  box-shadow: var(--ds-focus-ring);
+}
+
+/* ---- Image ---- */
+.event-media {
+  position: relative;
+}
+
+.event-image {
+  aspect-ratio: 16 / 10;
+  background-color: var(--ds-surface-muted);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 400ms ease;
+}
+
+.event-card:hover .event-image {
+  transform: scale(1.03);
+}
+
+.event-media {
+  overflow: hidden;
+}
+
+.event-image-fallback {
+  font-size: 2rem;
+  color: var(--ds-text-disabled);
+}
+
+/* Date badge */
+.event-date {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 3rem;
+  padding: 0.35rem 0.5rem;
+  background: var(--ds-surface);
+  border-radius: var(--ds-radius-md);
+  box-shadow: var(--ds-shadow-sm);
+  line-height: 1.1;
+}
+
+.event-date-month {
+  font-size: var(--ds-text-xs);
+  font-weight: var(--ds-weight-medium);
+  color: var(--ds-primary);
+  text-transform: uppercase;
+}
+
+.event-date-day {
+  font-size: var(--ds-text-lg);
+  font-weight: var(--ds-weight-semibold);
+  color: var(--ds-text);
+}
+
+/* ---- Body ---- */
+.event-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.event-name {
+  margin: 0 0 0.75rem;
+  font-size: var(--ds-text-lg);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.event-meta {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: var(--ds-text-muted);
+}
+
+.event-meta li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.event-meta i {
+  font-size: var(--ds-text-sm);
+  color: var(--ds-primary);
+}
+
+/* Summary: max 3 lines so every card stays the same height */
+.event-summary {
+  color: var(--ds-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.event-summary :is(p, h1, h2, h3, ul, ol) {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* ---- Footer pinned to the bottom of every card ---- */
+.event-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ds-border);
+  font-size: var(--ds-text-sm);
+}
+
+.event-body .event-summary+.event-footer {
+  margin-top: auto;
+}
+
+.event-attenders {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ds-text-muted);
+}
+
+.event-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--ds-primary);
+  font-weight: var(--ds-weight-medium);
+}
+
+.event-link i {
+  font-size: var(--ds-text-xs);
+  transition: transform var(--ds-transition);
+}
+
+.event-card:hover .event-link i {
+  transform: translateX(3px);
+}
+
+/* ---- Mobile ---- */
+@media (max-width: 600px) {
+  .events-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .events-grid {
+    grid-template-columns: 1fr;
+  }
+}

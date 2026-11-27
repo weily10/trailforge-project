@@ -1,139 +1,55 @@
-<div class="p-panel-content">
-  <div class="flex text-2xl font-bold mb-1 bpaas-flow-header-title mb-4">
-    <p-button type="button" (click)="toEventPage()" [rounded]="true" label="Create an event"></p-button>
-  </div>
+<div class="p-panel-content events-page">
+  <header class="events-header">
+    <div>
+      <h2 class="events-title">Events</h2>
+      <p class="events-subtitle">Plan your next hike with the group.</p>
+    </div>
+    <p-button type="button" icon="pi pi-plus" label="Create an event" [rounded]="true"
+      (onClick)="toEventPage()"></p-button>
+  </header>
 
-  <div class="grid">
-    <ng-container *ngFor="let item of events; let i = index" class="col-6">
-      <p-card *ngIf="item.active == 1" [header]="item.title ?? ''" (click)="enterDetailPage(item)"
-        class="cursor-pointer col-12 lg:col-4">
-        <ng-template pTemplate="header">
-          <div class="overflow-hidden">
-            <div class="bg-cover bg-no-repeat bg-center border-round h-15rem w-full"
-              [ngStyle]="{ 'background-image': 'url(' + item.imgUrl + ')' }"></div>
-          </div>
-        </ng-template>
-
-        <div class="flex flex-column gap-2">
-          <div>
-            Location: <span class="font-bold">{{ item.location }}</span>
-          </div>
-          <div>
-            Date:
-            <span class="font-bold">{{ item.date | date: "medium" }}</span>
+  <div class="events-grid">
+    <ng-container *ngFor="let item of events">
+      <article *ngIf="item.active == 1" class="event-card" tabindex="0" role="link" [attr.aria-label]="item.title"
+        (click)="enterDetailPage(item)" (keydown.enter)="enterDetailPage(item)">
+        <div class="event-media">
+          <div class="event-image" [style.background-image]="item.imgUrl ? 'url(' + item.imgUrl + ')' : null">
+            <i *ngIf="!item.imgUrl" class="pi pi-image event-image-fallback"></i>
           </div>
 
-          <div>
-            Attenders: <span class="font-bold">{{ item.attenders }}</span>
-          </div>
-          <div>
-            Description:
-            <span class="font-bold">
-              <div [innerHTML]="item.summary"></div>
-            </span>
+          <div class="event-date" *ngIf="item.date">
+            <span class="event-date-month">{{ item.date | date: 'MMM' }}</span>
+            <span class="event-date-day">{{ item.date | date: 'd' }}</span>
           </div>
         </div>
-        <!-- <ng-template pTemplate="footer">
-          <div class="flex justify-content-end gap-3 mt-1">
-            <p-button severity="success" [rounded]="true" [outlined]="true" label="Details" />
-            <p-button severity="success" [rounded]="true" label="Join" (onClick)="joinEvent($event)" />
-          </div>
-        </ng-template> -->
-      </p-card>
+
+        <div class="event-body">
+          <h3 class="event-name">{{ item.title }}</h3>
+
+          <ul class="event-meta">
+            <li>
+              <i class="pi pi-map-marker"></i>
+              <span>{{ item.location }}</span>
+            </li>
+            <li>
+              <i class="pi pi-clock"></i>
+              <span>{{ item.date | date: 'EEE, MMM d · h:mm a' }}</span>
+            </li>
+          </ul>
+
+          <div class="event-summary" [innerHTML]="item.summary"></div>
+
+          <footer class="event-footer">
+            <span class="event-attenders">
+              <i class="pi pi-users"></i>
+              {{ item.attenders }} going
+            </span>
+            <span class="event-link">
+              View details <i class="pi pi-arrow-right"></i>
+            </span>
+          </footer>
+        </div>
+      </article>
     </ng-container>
-    <!-- <p-confirmDialog acceptButtonStyleClass="bg-green-800 border-none hover:bg-green-600"/> -->
   </div>
-
-  <!-- <p-autoComplete
-    [(ngModel)]="value"
-    [suggestions]="items"
-    (completeMethod)="search($event)"
-  /> -->
-
-  <!-- <p-tabView value="0" class="mt-3">
-    <p-tabPanel header="Form info" >
-      <p-fieldset legend="Basic info" [toggleable]="true">
-        <form [formGroup]="formGroup">
-          <div class="grid p-fluid gap-3 ">
-            <div class="col gap-2">
-              <label for="appnumber">Application Number</label>
-              <input
-                id="appnumber"
-                type="text"
-                pInputText
-                formControlName="appnumber"
-              />
-              <label for="applicant">Applicant </label>
-              <input id="applicant" type="text" pInputText formControlName="applicant" />
-            </div>
-            <div class="col gap-2">
-              <label for="appdate">Application Date </label>
-              <input
-                id="appdate"
-                type="text"
-                pInputText
-                formControlName="appdate"
-              />
-              <label for="appdepartment">Applicant Department</label>
-              <input id="appdepartment" type="text" pInputText formControlName="appdepartment" />
-            </div>
-           
-          </div>
-        </form>
-      </p-fieldset>
-      <div class="mt-3">
-        <p-fieldset legend="Application Content" [toggleable]="true">
-          <form [formGroup]="formGroup">
-            <div class="grid p-fluid gap-3">
-              <div class="gap-2">
-                <label for="sales">Sales</label>
-                <p-autoComplete
-                  formControlName="salesAutoComplete"
-                  [suggestions]="suggestions()"
-                  (completeMethod)="getAutoCompleteSuggestions($event)"
-                  [delay]="300"
-                />
-              </div>
-              <div class="gap-2">
-                <label for="name">Sales Department </label>
-                <input type="text" pInputText formControlName="salesDepartment" />
-              </div>
-              <div class="gap-2">
-                <label for="name">Customer </label>
-                <input type="text" pInputText formControlName="customer" />
-              </div>
-              <div class="gap-2">
-                <label for="name">OU</label>
-                <input type="text" pInputText formControlName="ou" />
-              </div>
-              <div class="gap-2">
-                <label for="name">Inv. Org</label>
-                <input type="text" pInputText formControlName="invOrg" />
-              </div>
-              <div class="gap-2">
-                <label for="name">Do</label>
-                <input type="text" pInputText formControlName="do" />
-              </div>
-            </div>
-            <div class="mt-3">
-              <p-button label="Submit" (click)="onSubmit()"/> 
-            </div>
-          </form>
-        </p-fieldset>
-      </div>
-    </p-tabPanel>
-    <p-tabPanel header="Attachments">
-      <p class="m-0">
-        Sed ut perspiciatis unde omnis iste natus error sit voluptatem
-        accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab
-        illo inventore veritatis et quasi architecto beatae vitae dicta sunt
-        explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut
-        odit aut fugit, sed quia consequuntur magni dolores eos qui ratione
-        voluptatem sequi nesciunt. Consectetur, adipisci velit, sed quia non
-        numquam eius modi.
-      </p>
-    </p-tabPanel>
-    
-  </p-tabView>
-</div> -->
 </div>
