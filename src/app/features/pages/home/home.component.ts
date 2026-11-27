@@ -63,7 +63,7 @@ export class HomeComponent {
     );
   }
   loadItems() {
-    this.eventService.getEvents().subscribe({
+    this.eventService.getMyEvents().subscribe({
       next: (data) => {
         console.log('data', data);
 
@@ -73,6 +73,14 @@ export class HomeComponent {
         console.error('error', err);
       },
     });
+    // this.eventService.getEvents().subscribe({
+    //   next: (data) => {
+    //     this.events = data;
+    //   },
+    //   error: (err) => {
+    //     console.error('error', err);
+    //   },
+    // });
   }
 
   onSubmit() {

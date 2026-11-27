@@ -20,6 +20,10 @@ export class EventService {
     return this.http.get<any[]>(this.apiUrl);
   }
 
+  getMyEvents(): Observable<any[]> {
+    return this.http.get<any[]>(this.apiUrl + '/mine');
+  }
+
   getEventById(id: string): Observable<any> {
     return this.http.get<any>(this.apiUrl + `/${id}`);
   }
@@ -37,9 +41,9 @@ export class EventService {
   }
 
   cancelEvent(eventId: string, hostId: string): Observable<any> {
-    console.log(eventId,'host',hostId);
-    
-  const url = `${this.apiUrl}/${eventId}/${hostId}/cancelEvent`;
-  return this.http.put<any>(url, {});
-}
+    console.log(eventId, 'host', hostId);
+
+    const url = `${this.apiUrl}/${eventId}/${hostId}/cancelEvent`;
+    return this.http.put<any>(url, {});
+  }
 }
