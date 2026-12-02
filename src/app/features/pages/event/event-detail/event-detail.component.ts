@@ -1,12 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { SharedModule } from 'src/app/shared/components/shared.module';
 import { ActivatedRoute } from '@angular/router';
 import { EventService } from '../services/event.service';
 import { eventType } from 'src/app/models/eventType.model';
 import { Router } from '@angular/router';
-import { Map as MapLibreMap, Marker } from 'maplibre-gl';
+import { LngLat, Map as MapLibreMap, Marker } from 'maplibre-gl';
 import { MapComponent } from '../../../components/map/map.component';
 
 @Component({
@@ -20,6 +20,15 @@ export class EventDetailComponent {
   eventId!: string;
   userId: string = '1223';
   attendees: any[] = [];
+
+  @ViewChild('mapCmp') mapCmp!: MapComponent;
+  private waypoints: [number, number][] = [];
+
+  onMapClick(lngLat: LngLat): void {
+    this.waypoints.push([lngLat.lng, lngLat.lat]);
+    // ...fetch the route from your routing service, then:
+    // this.mapCmp.setRoute(routeCoords, true);
+  }
 
   constructor(
     private router: Router,
@@ -101,5 +110,13 @@ export class EventDetailComponent {
   onMapReady(map: MapLibreMap): void {
     if (!this.eventData) return;
     new Marker().setLngLat([90, 90]).addTo(map);
+    this.mapCmp.setRoute(
+      [
+        [121.46, 25.01],
+        [121.5, 25.03],
+        [121.53, 25.05],
+      ],
+      true,
+    );
   }
 }
