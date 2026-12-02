@@ -30,8 +30,8 @@
               "node_modules/primeng/resources/primeng.min.css",
               "node_modules/primeicons/primeicons.css",
               "node_modules/primeflex/primeflex.css",
-              "node_modules/leaflet/dist/leaflet.css",
-              "src/design-system.css"
+               "src/design-system.css",
+              "node_modules/maplibre-gl/dist/maplibre-gl.css"
               
              ],
             "scripts": []
