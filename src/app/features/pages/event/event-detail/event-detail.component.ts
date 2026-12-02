@@ -100,6 +100,6 @@ export class EventDetailComponent {
 
   onMapReady(map: MapLibreMap): void {
     if (!this.eventData) return;
-    new Marker().setLngLat([12341, 2331]).addTo(map);
+    new Marker().setLngLat([90, 90]).addTo(map);
   }
 }

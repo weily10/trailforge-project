@@ -44,9 +44,7 @@ export class MapComponent implements OnDestroy {
   private map?: MapLibreMap;
 
   constructor() {
-    // Runs only in the browser, so this is SSR-safe.
     afterNextRender(() => {
-      // Keep MapLibre's constant move/render events out of Angular's change detection.
       this.zone.runOutsideAngular(() => {
         const map = new MapLibreMap({
           container: this.container.nativeElement,
@@ -72,6 +70,20 @@ export class MapComponent implements OnDestroy {
         map.on('click', (e: any) =>
           this.zone.run(() => this.mapClick.emit(e.lngLat)),
         );
+
+        map.on('error', (e) => console.error('MapLibre error:', e.error));
+        map.on('zoomend', () => {
+          console.log(
+            'zoom:',
+            map.getZoom().toFixed(2),
+            'styleLoaded:',
+            map.isStyleLoaded(),
+            'canvas:',
+            map.getCanvas().width,
+            'x',
+            map.getCanvas().height,
+          );
+        });
 
         this.map = map;
       });
