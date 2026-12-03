@@ -20,13 +20,14 @@
             <input [type]="'radio'" name="roleGroup" value="manager" [formControlName]="'role'" id="manager" />
             <label for="manager" class="ml-2">Manager</label>
           </div>
-          
+
         </div>
+      </div>
     </div>
-</div>
-</form>
+  </form>
 </div>
 
 <div class="mt-3 flex justify-content-end">
-   <p-button type="button" [disabled]="isLoading || form.invalid " (click)="onSubmit()">Submit</p-button>
+  <p-button label="Submit" type="button" [disabled]="form.invalid " iconPos="right"
+    [loading]="isLoading" loadingIcon="pi pi-sync pi-spin" (click)="onSubmit()"></p-button>
 </div>
