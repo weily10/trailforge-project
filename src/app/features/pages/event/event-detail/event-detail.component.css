@@ -1,5 +1,9 @@
  .event-map {
-   height: 100vh;
+   height: 30vh;
    border-radius: 8px;
    overflow: hidden;
  }
+
+  .right{
+    float: right !important;
+  }

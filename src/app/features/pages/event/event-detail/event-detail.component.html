@@ -1,48 +1,81 @@
 <form *ngIf="eventData" class="h-full">
-  <h1>
-    {{ eventData.title }}
-  </h1>
-  <div class="flex gap-3">
-    <div class="bg-cover bg-no-repeat bg-center border-round h-15rem w-full"
-      [ngStyle]="{ 'background-image': 'url(' + eventData.imgUrl + ')' }"></div>
+  <div class="grid p-3 md:p-5 m-0 h-full gap-6">
 
-    <div class="flex flex-column gap-3">
-      <div>
-        <div class="font-bold">Date/Time</div>
-        <div>{{ eventData.date | date: "medium" }}</div>
+    <!-- Left: event info -->
+    <div class="col-12 lg:col-8 flex flex-column  gap-4">
+
+      <!-- Hero image with title overlay -->
+      <div class="relative h-18rem bg-cover bg-center bg-no-repeat border-round-xl" [ngStyle]="{
+          'background-image':
+            'linear-gradient(to top, rgba(0,0,0,.65), rgba(0,0,0,0) 60%), url(' + eventData.imgUrl + ')'
+        }">
+
       </div>
-
-      <div>
-        <div class="font-bold">Hosted by</div>
-        <div>{{ eventData.hostUserName?.email }}</div>
-      </div>
-      <div>
-        <div class="font-bold">Description</div>
-        <div>{{ eventData.summary }}</div>
-      </div>
-
-      <div class="mt-3">
-        <div class="font-bold">Attendees</div>
-        <div>{{ attendees.length }}</div>
-      </div>
-
-    </div>
-
+  <div>
+    <h1 class="text-3xl md:text-4xl font-bold">
+      {{ eventData.title }}
+    </h1>
   </div>
-  <div class="mt-3">
-    <div class="font-bold">Location</div>
-    <div>
-      {{ eventData.location }}
-    </div>
-    <div class="event-map" *ngIf="eventData">
-      <app-map #mapCmp (mapReady)="onMapReady($event)" (mapClick)="onMapClick($event)"></app-map>
-    </div>
-  </div>
-  <div class="relative">
-    <div class="fixed bottom-0 p-3 bg-white z-10" style="right: 12px">
-      <p-button class="w-5rem mr-3" label="Cancel" (click)="onCancel()" size="large" [rounded]="true" />
 
-      <p-button class="w-5rem" label="Join" (click)="onSubmit()" size="large" [rounded]="true" />
+      <!-- Key facts -->
+      <div class="grid m-0">
+      
+        <div class="col-12 md:col-6 flex align-items-start gap-3 pl-0">
+
+          <i class="pi pi-calendar text-primary text-xl mt-1"></i>
+          <div>
+            <div class="text-sm text-500">Date / Time</div>
+            <div class="font-semibold">{{ eventData.date | date: 'medium' }}</div>
+          </div>
+        </div>
+
+        <div class="col-12 md:col-6 flex align-items-start gap-3 pl-0">
+          <i class="pi pi-users text-primary text-xl mt-1"></i>
+          <div>
+            <div class="text-sm text-500">Attendees</div>
+            <div class="font-semibold">{{ attendees.length }} going</div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="w-full border-none border-top-1 surface-border m-0" />
+
+      <!-- Description -->
+      <div>
+        <h2 class="text-xl font-semibold mt-0 mb-2">About this event</h2>
+        <p class="m-0 line-height-3 text-700">{{ eventData.summary }}</p>
+      </div>
+
     </div>
+
+    <!-- Right: host, location, buttons -->
+    <div class="col-12 lg:col-3 flex flex-column gap-4">
+
+      <div class="flex align-items-start gap-3">
+       
+        <div class="surface-card shadow-1 border-round-xl p-3 w-full">
+          <div class="text-sm text-500"><i class="pi pi-user text-primary text-xl mr-2"></i>
+             Hosted by</div>
+          <div class="font-semibold">{{ eventData.hostUserName?.email }}</div>
+        </div>
+      </div>
+
+      <div class="flex align-items-start gap-3">
+      
+        <div class="surface-card shadow-1 border-round-xl p-3 w-full">
+          <div class="text-sm text-500"><i class="pi pi-map-marker text-primary text-xl mt-1"></i> Location</div>
+          <div class="font-semibold">{{ eventData.location }}</div>
+        </div>
+      </div>
+
+      <!-- Buttons unchanged, pinned to the bottom -->
+      <div class="my-3 mt-auto">
+        <p-button class="w-5rem mr-3 " styleClass="p-button-warn" label="Cancel Event" (click)="onCancel()" size="large"
+          [rounded]="true" />
+        <p-button class="w-5rem" label="Join" (click)="onSubmit()" size="large" [rounded]="true" />
+      </div>
+
+    </div>
+
   </div>
 </form>

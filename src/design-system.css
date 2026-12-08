@@ -272,7 +272,7 @@ kbd {
 /* ---- Button ---- */
 .p-button {
   min-height: var(--ds-control-height);
-  border-radius: var(--ds-radius-md);
+  border-radius: var(--ds-radius-pill);
   font-size: var(--ds-text-sm);
   font-weight: var(--ds-weight-medium);
   background: var(--ds-primary);
@@ -282,8 +282,7 @@ kbd {
 }
 
 .p-button:not(:disabled):hover {
-  background: var(--ds-primary-hover);
-  border-color: var(--ds-primary-hover);
+  filter: brightness(0.9);
 }
 
 .p-button:not(:disabled):active {
