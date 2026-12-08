@@ -11,15 +11,16 @@
         }">
 
       </div>
-  <div>
-    <h1 class="text-3xl md:text-4xl font-bold">
-      {{ eventData.title }}
-    </h1>
-  </div>
+      <div>
+        <h1 class="text-3xl md:text-4xl font-bold">
+          {{ eventData.title }}
+        </h1>
+      </div>
+    
 
       <!-- Key facts -->
       <div class="grid m-0">
-      
+
         <div class="col-12 md:col-6 flex align-items-start gap-3 pl-0">
 
           <i class="pi pi-calendar text-primary text-xl mt-1"></i>
@@ -50,32 +51,29 @@
 
     <!-- Right: host, location, buttons -->
     <div class="col-12 lg:col-3 flex flex-column gap-4">
-
       <div class="flex align-items-start gap-3">
-       
         <div class="surface-card shadow-1 border-round-xl p-3 w-full">
           <div class="text-sm text-500"><i class="pi pi-user text-primary text-xl mr-2"></i>
-             Hosted by</div>
+            Hosted by</div>
           <div class="font-semibold">{{ eventData.hostUserName?.email }}</div>
         </div>
       </div>
 
       <div class="flex align-items-start gap-3">
-      
+
         <div class="surface-card shadow-1 border-round-xl p-3 w-full">
           <div class="text-sm text-500"><i class="pi pi-map-marker text-primary text-xl mt-1"></i> Location</div>
           <div class="font-semibold">{{ eventData.location }}</div>
         </div>
       </div>
-
       <!-- Buttons unchanged, pinned to the bottom -->
       <div class="my-3 mt-auto">
         <p-button class="w-5rem mr-3 " styleClass="p-button-warn" label="Cancel Event" (click)="onCancel()" size="large"
           [rounded]="true" />
         <p-button class="w-5rem" label="Join" (click)="onSubmit()" size="large" [rounded]="true" />
       </div>
-
     </div>
-
   </div>
 </form>
+<app-confirm-dialog [(visible)]="showConfirm" header="Delete Event?" message="This action cannot be undone."
+  (confirmed)="confirmCancel()" />

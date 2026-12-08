@@ -20,6 +20,7 @@ export class EventDetailComponent {
   eventId!: string;
   userId: string = '1223';
   attendees: any[] = [];
+  showConfirm: boolean = false;
 
   @ViewChild('mapCmp') mapCmp!: MapComponent;
   private waypoints: [number, number][] = [];
@@ -88,12 +89,10 @@ export class EventDetailComponent {
   }
 
   onCancel() {
-    console.log(
-      'dsada',
-      this.eventData?.hostUserName?.id!,
-      this.eventData?.id!,
-    );
+    this.showConfirm = true;
+  }
 
+  confirmCancel() {
     this.eventService
       .cancelEvent(this.eventData?.id!, this.eventData?.hostUserName?.id!)
       .subscribe({

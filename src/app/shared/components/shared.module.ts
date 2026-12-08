@@ -21,11 +21,13 @@ import { ToastModule } from 'primeng/toast';
 import { CalendarModule } from 'primeng/calendar';
 import { EditorModule } from 'primeng/editor';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import { ConfirmDialogComponent } from '../../features/components/confirm-dialog/confirm-dialog.component';
 
 @NgModule({
   declarations: [],
   imports: [
     FormsModule,
+    ConfirmDialogComponent,
     RadioButtonModule,
     CommonModule,
     InputTextModule,
@@ -48,6 +50,7 @@ import { ConfirmDialogModule } from 'primeng/confirmdialog';
   ],
   exports: [
     CommonModule,
+    ConfirmDialogComponent,
     CardModule,
     ButtonModule,
     TableModule,
