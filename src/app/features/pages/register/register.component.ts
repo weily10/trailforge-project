@@ -28,6 +28,7 @@ export class RegisterComponent {
   ) {}
   isLoading = false;
   registerForm = this.fb.group({
+    username: ['', { nonNullable: true, validators: [Validators.required] }],
     email: ['', { nonNullable: true, validators: [Validators.required] }],
     role: ['user', { nonNullable: true, validators: [Validators.required] }],
     password: ['', { nonNullable: true, validators: [Validators.required] }],
@@ -38,6 +39,7 @@ export class RegisterComponent {
   });
 
   fields = [
+    { name: 'username', label: 'Username', type: 'text' },
     { name: 'email', label: 'Email', type: 'email' },
     { name: 'role', label: 'Role', type: 'radio', options: ['User', 'Admin'] },
     { name: 'password', label: 'Password', type: 'password' },
@@ -47,6 +49,7 @@ export class RegisterComponent {
   onRegister() {
     const formValue = this.registerForm.value;
     const registrationData = {
+      username: formValue.username ?? '',
       email: formValue.email ?? '',
       role: formValue.role ?? '',
       password: formValue.password ?? '',

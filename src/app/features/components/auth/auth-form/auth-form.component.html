@@ -7,6 +7,7 @@
         <label [for]="field.name">{{ field.label }}</label>
         <input *ngIf="field.type !== 'radio'" class="mt-1" [id]="field.name" [type]="field.type" pInputText
           [formControlName]="field.name" />
+          
         <div class="flex flex-wrap gap-2" *ngIf="field.type === 'radio'">
           <div class="flex items-center">
             <input checked [type]="'radio'" name="roleGroup" value="user" [formControlName]="'role'" id="user" />

@@ -22,7 +22,7 @@ import { CalendarModule } from 'primeng/calendar';
 import { EditorModule } from 'primeng/editor';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { ConfirmDialogComponent } from '../../features/components/confirm-dialog/confirm-dialog.component';
-
+import { TabMenuModule } from 'primeng/tabmenu';
 @NgModule({
   declarations: [],
   imports: [
@@ -47,6 +47,7 @@ import { ConfirmDialogComponent } from '../../features/components/confirm-dialog
     ToastModule,
     CalendarModule,
     EditorModule,
+    TabMenuModule,
   ],
   exports: [
     CommonModule,
@@ -69,6 +70,7 @@ import { ConfirmDialogComponent } from '../../features/components/confirm-dialog
     CalendarModule,
     EditorModule,
     ConfirmDialogModule,
+    TabMenuModule,
   ],
 })
 export class SharedModule {}

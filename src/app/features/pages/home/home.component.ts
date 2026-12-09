@@ -9,6 +9,7 @@ import { Router } from '@angular/router';
 import { EventService } from '../event/services/event.service';
 import { eventType } from 'src/app/models/eventType.model';
 import { ConfirmationService } from 'primeng/api';
+import { MenuItem } from 'primeng/api';
 
 @Component({
   standalone: true,
@@ -39,6 +40,8 @@ export class HomeComponent {
       appdepartment: ['', Validators.required],
     });
   }
+  menuitems: MenuItem[] = [];
+  activeItem: MenuItem | undefined;
   formGroup: FormGroup;
   events: eventType[] = [];
   value: string = '';
@@ -73,14 +76,17 @@ export class HomeComponent {
         console.error('error', err);
       },
     });
-    // this.eventService.getEvents().subscribe({
-    //   next: (data) => {
-    //     this.events = data;
-    //   },
-    //   error: (err) => {
-    //     console.error('error', err);
-    //   },
-    // });
+  }
+
+  loadFeed() {
+    this.eventService.getEvents().subscribe({
+      next: (data) => {
+        this.events = data;
+      },
+      error: (err) => {
+        console.error('error', err);
+      },
+    });
   }
 
   onSubmit() {
@@ -107,7 +113,21 @@ export class HomeComponent {
   }
 
   ngOnInit() {
-    this.loadItems();
+    this.loadFeed();
+    this.menuitems = [{ label: 'Feed' }, { label: 'Hosting' }];
+
+    this.activeItem = this.menuitems[0];
+  }
+
+  onActiveItemChange(event: MenuItem) {
+    console.log('event', event.label);
+    if (event.label == 'Feed') {
+      this.loadFeed();
+    } else {
+      this.loadItems();
+    }
+
+    // this.activeItem = event;
   }
 
   joinEvent(event: Event) {

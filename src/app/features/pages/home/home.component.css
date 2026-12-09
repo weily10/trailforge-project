@@ -196,6 +196,9 @@
   transform: translateX(3px);
 }
 
+ 
+
+
 /* ---- Mobile ---- */
 @media (max-width: 600px) {
   .events-header {

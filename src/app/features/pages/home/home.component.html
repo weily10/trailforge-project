@@ -6,9 +6,17 @@
     </div>
     <p-button type="button" icon="pi pi-plus" label="Create an event" [rounded]="true"
       (onClick)="toEventPage()"></p-button>
+       
   </header>
 
-  <div class="events-grid">
+  <div class="events-header">
+    <div>
+      <p-tabMenu [model]="menuitems" [activeItem]="activeItem" (activeItemChange)="onActiveItemChange($event)" />
+    </div>
+  </div>
+
+  <div class="events-grid mt-3">
+
     <ng-container *ngFor="let item of events">
       <article *ngIf="item.active == 1" class="event-card" tabindex="0" role="link" [attr.aria-label]="item.title"
         (click)="enterDetailPage(item)" (keydown.enter)="enterDetailPage(item)">

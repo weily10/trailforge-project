@@ -1,6 +1,7 @@
 import { Component, DestroyRef, inject } from '@angular/core';
 import { PrimeNGConfig } from 'primeng/api';
 import { Router } from '@angular/router';
+import { UserService } from 'src/app/core/services/user.service';
 @Component({
   selector: 'app-dashboard-layout',
   templateUrl: './dashboard-layout.component.html',
@@ -8,10 +9,12 @@ import { Router } from '@angular/router';
 })
 export class DashboardLayoutComponent {
   sidebarOpen = false;
+  userData = {};
 
   constructor(
     private primengConfig: PrimeNGConfig,
     private router: Router,
+    private userService: UserService,
   ) {
     const mq = window.matchMedia('(max-width: 767px)');
     const handler = (e: MediaQueryList | MediaQueryListEvent) => {
@@ -26,8 +29,22 @@ export class DashboardLayoutComponent {
     );
   }
 
+  loadUser() {
+    this.userService.getCurrentUser().subscribe({
+      next: (data) => {
+        console.log('userService', data);
+
+        this.userData = data;
+      },
+      error: (err) => {
+        console.error('error', err);
+      },
+    });
+  }
+
   ngOnInit(): void {
     this.primengConfig.ripple = true;
+    this.loadUser();
   }
 
   toggleSidebar(): void {

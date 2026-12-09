@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, tap } from 'rxjs';
+import { catchError, Observable, of, tap } from 'rxjs';
 import { User, RegistrationData } from '../models/user.model';
 import { environment } from 'src/app/environments/environment';
 
@@ -9,7 +9,7 @@ import { environment } from 'src/app/environments/environment';
 })
 export class AuthService {
   private apiUrl = `${environment.apiEndpoint}/auth`;
-
+  username = signal<string | null>(null);
   constructor(private http: HttpClient) {}
 
   register(userData: RegistrationData): Observable<User> {
@@ -19,7 +19,7 @@ export class AuthService {
 
   login(credentials: User): Observable<User> {
     console.log('getting url', `${this.apiUrl}/login`);
-    
+
     // This sends a POST request to http://localhost:8080/api/users/login
     return this.http.post(`${this.apiUrl}/login`, credentials).pipe(
       tap((response: any) => {
@@ -33,5 +33,17 @@ export class AuthService {
 
   getToken() {
     return sessionStorage.getItem('authToken');
+  }
+
+  loadUser() {
+    return this.http.get<{ username: string }>(`${this.apiUrl}/me`).pipe(
+      tap((user) => {
+        console.log('user', user);
+        this.username.set(user.username);
+      }),
+      catchError((err) => {
+        return of(null);
+      }),
+    );
   }
 }

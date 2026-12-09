@@ -1,10 +1,11 @@
 export interface User {
-  email: string;
   password: string;
+  username: string;
   // Add any other user properties you need
 }
 
 export interface RegistrationData {
+  username: string;
   email: string;
   role: string;
   password: string;

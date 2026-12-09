@@ -27,21 +27,21 @@ export class LoginComponent {
     private messageService: MessageService,
   ) {}
   loginForm = this.fb.group({
-    email: ['', { nonNullable: true, validators: [Validators.required] }],
+    username: ['', { nonNullable: true, validators: [Validators.required] }],
     password: ['', { nonNullable: true, validators: [Validators.required] }],
   });
   fields = [
-    { name: 'email', label: 'Email', type: 'text' },
+    { name: 'username', label: 'Username', type: 'text' },
     { name: 'password', label: 'Password', type: 'password' },
   ];
 
   onLogin() {
     if (this.loginForm.valid) {
       this.isLoading = true;
-      const { email, password } = this.loginForm.value;
+      const { username, password } = this.loginForm.value;
       this.authService
         .login({
-          email: email ?? '',
+          username: username ?? '',
           password: password ?? '',
         })
         .subscribe({
