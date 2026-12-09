@@ -2,6 +2,7 @@ import { Component, DestroyRef, inject } from '@angular/core';
 import { PrimeNGConfig } from 'primeng/api';
 import { Router } from '@angular/router';
 import { UserService } from 'src/app/core/services/user.service';
+import { UserData } from 'src/app/core/models/user.model';
 @Component({
   selector: 'app-dashboard-layout',
   templateUrl: './dashboard-layout.component.html',
@@ -9,7 +10,7 @@ import { UserService } from 'src/app/core/services/user.service';
 })
 export class DashboardLayoutComponent {
   sidebarOpen = false;
-  userData = {};
+  userData: UserData | null = null;
 
   constructor(
     private primengConfig: PrimeNGConfig,

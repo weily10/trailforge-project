@@ -11,3 +11,10 @@ export interface RegistrationData {
   password: string;
   confirmPassword: string;
 }
+
+export interface UserData {
+  username: string;
+  email: string;
+  role: string;
+  password: string;
+}
