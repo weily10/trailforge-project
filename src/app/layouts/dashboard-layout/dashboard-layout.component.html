@@ -14,8 +14,8 @@
 
     </div>
     
-    <div class="flex align-items-center">
-      <div>Hello {{userData?.username}} !</div>
+    <div class="flex  ">
+      <div>Hello {{ userData()?.username }} !</div>
       <button pButton class="p-button p-button-text" icon="pi pi-sign-out" (click)="logout()"></button>
     </div>
 

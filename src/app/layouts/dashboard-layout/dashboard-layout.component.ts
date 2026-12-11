@@ -10,7 +10,7 @@ import { UserData } from 'src/app/core/models/user.model';
 })
 export class DashboardLayoutComponent {
   sidebarOpen = false;
-  userData: UserData | null = null;
+  userData = this.userService.userData;
 
   constructor(
     private primengConfig: PrimeNGConfig,
@@ -30,22 +30,8 @@ export class DashboardLayoutComponent {
     );
   }
 
-  loadUser() {
-    this.userService.getCurrentUser().subscribe({
-      next: (data) => {
-        console.log('userService', data);
-
-        this.userData = data;
-      },
-      error: (err) => {
-        console.error('error', err);
-      },
-    });
-  }
-
   ngOnInit(): void {
     this.primengConfig.ripple = true;
-    this.loadUser();
   }
 
   toggleSidebar(): void {
