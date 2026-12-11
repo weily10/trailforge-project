@@ -67,10 +67,10 @@
         </div>
       </div>
       <!-- Buttons unchanged, pinned to the bottom -->
-      <div class="my-3 mt-auto">
-        <p-button class="w-5rem mr-3 " styleClass="p-button-warn" label="Cancel Event" (click)="onCancel()" size="large"
+      <div class="my-3 mt-auto ">
+        <p-button *ngIf="isSameHost" class="w-5rem mr-3 " styleClass="p-button-warn w-full" label="Cancel Event" (click)="onCancel()" size="large"
           [rounded]="true" />
-        <p-button class="w-5rem" label="Join" (click)="onSubmit()" size="large" [rounded]="true" />
+        <p-button *ngIf="!isSameHost" class="w-5rem" label="Join" (click)="onSubmit()" size="large" [rounded]="true" styleClass="  w-full"  />
       </div>
     </div>
   </div>

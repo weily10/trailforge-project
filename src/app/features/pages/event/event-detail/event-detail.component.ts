@@ -8,6 +8,7 @@ import { eventType } from 'src/app/models/eventType.model';
 import { Router } from '@angular/router';
 import { LngLat, Map as MapLibreMap, Marker } from 'maplibre-gl';
 import { MapComponent } from '../../../components/map/map.component';
+import { UserService } from 'src/app/core/services/user.service';
 
 @Component({
   standalone: true,
@@ -21,6 +22,8 @@ export class EventDetailComponent {
   userId: string = '1223';
   attendees: any[] = [];
   showConfirm: boolean = false;
+  userData = this.userService.userData;
+  isSameHost: boolean = false;
 
   @ViewChild('mapCmp') mapCmp!: MapComponent;
   private waypoints: [number, number][] = [];
@@ -35,6 +38,7 @@ export class EventDetailComponent {
     private router: Router,
     private route: ActivatedRoute,
     private eventService: EventService,
+    private userService: UserService,
   ) {}
   eventData?: eventType;
 
@@ -47,6 +51,10 @@ export class EventDetailComponent {
         console.log('cara', data);
 
         this.eventData = data;
+        this.isSameHost =
+          this.eventData?.hostUserName?.id == this.userData()?.id
+            ? true
+            : false;
       });
     }
 

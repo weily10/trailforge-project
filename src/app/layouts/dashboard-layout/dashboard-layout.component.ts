@@ -40,6 +40,8 @@ export class DashboardLayoutComponent {
 
   logout(): void {
     sessionStorage.clear();
+    this.userService.userData.set(null);
+    sessionStorage.clear();
     this.router.navigate(['/login']);
     console.log('User logged out');
   }
