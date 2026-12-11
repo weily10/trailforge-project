@@ -10,6 +10,7 @@ import { SharedModule } from '../../../shared/components/shared.module';
 import { AuthFormComponent } from '../../components/auth/auth-form/auth-form.component';
 import { AuthService } from 'src/app/core/services/auth.service';
 import { MessageService } from 'primeng/api';
+import { UserService } from 'src/app/core/services/user.service';
 
 @Component({
   selector: 'app-login',
@@ -25,6 +26,7 @@ export class LoginComponent {
     private fb: FormBuilder,
     private authService: AuthService,
     private messageService: MessageService,
+    private userService: UserService,
   ) {}
   loginForm = this.fb.group({
     username: ['', { nonNullable: true, validators: [Validators.required] }],
@@ -47,7 +49,10 @@ export class LoginComponent {
         .subscribe({
           next: (response) => {
             this.isLoading = false;
-            console.log('Login successful:', response);
+            this.userService.loadCurrentUser().subscribe({
+              next: () => this.router.navigate(['/']),
+              error: (err) => console.error('load user failed', err),
+            });
             this.router.navigate(['/']);
           },
           error: (error) => {
