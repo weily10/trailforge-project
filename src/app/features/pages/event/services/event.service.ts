@@ -20,6 +20,10 @@ export class EventService {
     return this.http.get<any[]>(this.apiUrl);
   }
 
+  getEventsWithAttendees(): Observable<any[]> {
+    return this.http.get<any[]>(this.apiUrl + '/withAttendees');
+  }
+
   getMyEvents(): Observable<any[]> {
     return this.http.get<any[]>(this.apiUrl + '/mine');
   }

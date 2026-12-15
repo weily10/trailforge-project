@@ -68,7 +68,7 @@ export class HomeComponent {
   loadItems() {
     this.eventService.getMyEvents().subscribe({
       next: (data) => {
-        console.log('data', data);
+        console.log('loadItems', data);
 
         this.events = data;
       },
@@ -79,9 +79,10 @@ export class HomeComponent {
   }
 
   loadFeed() {
-    this.eventService.getEvents().subscribe({
+    this.eventService.getEventsWithAttendees().subscribe({
       next: (data) => {
         this.events = data;
+        console.log('this.events', this.events);
       },
       error: (err) => {
         console.error('error', err);
@@ -115,7 +116,6 @@ export class HomeComponent {
   ngOnInit() {
     this.loadFeed();
     this.menuitems = [{ label: 'Feed' }, { label: 'Hosting' }];
-
     this.activeItem = this.menuitems[0];
   }
 
