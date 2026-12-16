@@ -34,7 +34,24 @@
           <i class="pi pi-users text-primary text-xl mt-1"></i>
           <div>
             <div class="text-sm text-500">Attendees</div>
-            <div class="font-semibold">{{ attendees.length }} going</div>
+            <div class="flex align-items-center gap-2  " >
+              <span *ngFor="let a of attendees | slice:0:5"
+                class="border-circle surface-200 flex align-items-center justify-content-center font-semibold"
+                style="width:2rem;height:2rem" [title]="a.user.username">
+                {{ a.user.username[0] | uppercase }}
+              </span>
+              <span *ngIf="attendees.length > 5">+{{ attendees.length - 5 }}</span>
+                <p-button class="show-button" [text]="true"(click)="showAttendees = true">Show All</p-button>
+            </div>
+         
+            
+            <p-dialog header="Attendees" [(visible)]="showAttendees" [modal]="true" [style]="{width:'28rem'}">
+              <div *ngFor="let a of attendees" class="flex justify-content-between py-2">
+                <a [routerLink]="['/users', a.user.id]">{{ a.user.username }}</a>
+                <span class="text-500">{{ a.joinedAt | date:'mediumDate' }}</span>
+              </div>
+            </p-dialog>
+            <!-- <div class="font-semibold">{{ attendees.length }} going</div> -->
           </div>
         </div>
       </div>

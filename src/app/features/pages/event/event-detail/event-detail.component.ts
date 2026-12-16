@@ -9,6 +9,7 @@ import { Router } from '@angular/router';
 import { LngLat, Map as MapLibreMap, Marker } from 'maplibre-gl';
 import { MapComponent } from '../../../components/map/map.component';
 import { UserService } from 'src/app/core/services/user.service';
+import { Attendee } from 'src/app/core/models/attendee.model';
 
 @Component({
   standalone: true,
@@ -20,10 +21,11 @@ import { UserService } from 'src/app/core/services/user.service';
 export class EventDetailComponent {
   eventId!: string;
   userId: string = '1223';
-  attendees: any[] = [];
+  attendees: Attendee[] = [];
   showConfirm: boolean = false;
   userData = this.userService.userData;
   isSameHost: boolean = false;
+  showAttendees: boolean = false;
 
   @ViewChild('mapCmp') mapCmp!: MapComponent;
   private waypoints: [number, number][] = [];
